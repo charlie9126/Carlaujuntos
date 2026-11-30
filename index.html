@@ -90,6 +90,31 @@
   .marco-video video{object-fit:contain}
   .marco-video video,.marco-video iframe{width:100%;height:100%;border:0;display:block}
 
+  /* Playlist */
+  .reproductor{max-width:560px;margin:auto;background:linear-gradient(160deg,#2c1b22,#1f1318);border:1px solid #3d2630;border-radius:20px;
+    padding:18px;box-shadow:0 14px 44px rgba(0,0,0,.45),0 0 40px rgba(232,160,168,.08)}
+  .rep-pantalla{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+  .rep-pantalla iframe,.rep-pantalla>div{width:100%;height:100%;border:0;display:block}
+  .rep-info{text-align:center;margin:14px 0 6px}
+  .rep-info b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.6rem;font-weight:600;line-height:1.2}
+  .rep-info span{color:var(--suave);font-size:.85rem}
+  .rep-barra{display:flex;align-items:center;gap:10px;font-size:.75rem;color:var(--suave);margin:8px 0}
+  .rep-barra input{flex:1;accent-color:var(--rosa);cursor:pointer}
+  .rep-controles{display:flex;justify-content:center;align-items:center;gap:22px;margin:6px 0 14px}
+  .rep-controles button{background:none;border:0;color:var(--texto);font-size:1.4rem;cursor:pointer;line-height:1;padding:6px}
+  .rep-controles .play{width:58px;height:58px;border-radius:50%;background:var(--rosa);color:var(--bg);font-size:1.5rem;
+    box-shadow:0 6px 18px rgba(232,160,168,.35)}
+  .rep-lista{list-style:none;border-top:1px solid #3d2630;padding-top:8px}
+  .rep-lista li{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;cursor:pointer;transition:background .2s}
+  .rep-lista li:hover{background:rgba(255,255,255,.05)}
+  .rep-lista li.sonando{background:rgba(232,160,168,.14)}
+  .rep-lista li.sonando .t{color:var(--rosa)}
+  .rep-lista li.no-disp{opacity:.4;cursor:not-allowed}
+  .rep-lista img{width:46px;height:46px;border-radius:8px;object-fit:cover;flex-shrink:0}
+  .rep-lista .t{display:block;font-weight:500;font-size:.95rem;line-height:1.3}
+  .rep-lista .a{color:var(--suave);font-size:.8rem}
+  .rep-lista .ico{margin-left:auto;color:var(--rosa);font-size:.9rem}
+
   /* Final */
   .final{text-align:center;padding-bottom:120px}
   .final .script{font-size:clamp(2.5rem,8vw,4.5rem)}
@@ -202,6 +227,24 @@
     <div class="marco-video aparece" id="video"></div>
   </section>
 
+  <section id="seccionPlaylist">
+    <div class="titulo aparece">
+      <h2>Nuestras canciones</h2>
+      <p>La banda sonora de Carlos &amp; Laura</p>
+    </div>
+    <div class="reproductor aparece" id="playlist">
+      <div class="rep-pantalla"><div id="ytReproductor"></div></div>
+      <div class="rep-info"><b id="repTitulo">—</b><span id="repArtista"></span></div>
+      <div class="rep-barra"><span id="repActual">0:00</span><input type="range" id="repProgreso" min="0" max="100" value="0" step="0.1" aria-label="Progreso"><span id="repTotal">0:00</span></div>
+      <div class="rep-controles">
+        <button id="repAnt" aria-label="Anterior">⏮</button>
+        <button id="repPlay" class="play" aria-label="Reproducir">▶</button>
+        <button id="repSig" aria-label="Siguiente">⏭</button>
+      </div>
+      <ol class="rep-lista" id="repLista"></ol>
+    </div>
+  </section>
+
   <section class="final aparece">
     <div class="script">Te amo, Laura</div>
     <p>Hoy, mañana y siempre.</p>
@@ -269,6 +312,17 @@ const CONFIG = {
 
   // Música de fondo opcional (deja "" si no quieres)
   musica: "",                                     // ej: "musica/cancion.mp3"
+
+  // Canciones de la playlist "CARLAU" (YouTube Music). Son los códigos de cada video, en orden.
+  // Para agregar una: abre la canción en YouTube y copia lo que va después de "v=".
+  canciones: [
+    { id: "j9B-WjuoPJ0", titulo: "Andas En Mi Cabeza",          artista: "Chino & Nacho" },
+    { id: "QOUUIzQXadE", titulo: "Hasta Viejitos",              artista: "Alejandro González" },
+    { id: "sCdcCkyyCV0", titulo: "Que Suerte Tenerte",          artista: "Fonseca" },
+    { id: "63YJMjsi_Kc", titulo: "Antes que el tiempo se vaya", artista: "Fonseca" },
+    { id: "qpLsePcM31I", titulo: "Llegaste Tú",                 artista: "Luis Fonsi" },
+    { id: "vN6oReb9Avg", titulo: "Todo Cambió",                 artista: "Camila" },
+  ],
 
   // Foto de cada momento en "Nuestra historia" (deja "" para no mostrar foto)
   fotosHistoria: {
@@ -363,6 +417,77 @@ if (CONFIG.videoYouTube) {
   v.innerHTML = `<video src="${CONFIG.videoArchivo}" controls playsinline preload="metadata"></video>`;
 } else {
   v.closest("section").remove();
+}
+
+// Reproductor de canciones (YouTube IFrame API)
+if (CONFIG.canciones && CONFIG.canciones.length) {
+  const C = CONFIG.canciones, $ = id => document.getElementById(id);
+  const lista = $("repLista"), btnPlay = $("repPlay"), barra = $("repProgreso");
+  let yt = null, listo = false, actual = 0, arrastrando = false;
+  const fmt = s => { s = Math.floor(s || 0); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+  C.forEach((c, i) => {
+    const li = document.createElement("li");
+    li.innerHTML = `<img src="https://i.ytimg.com/vi/${c.id}/mqdefault.jpg" alt="" loading="lazy">
+      <div><span class="t">${c.titulo}</span><span class="a">${c.artista}</span></div><span class="ico"></span>`;
+    li.onclick = () => { if (!li.classList.contains("no-disp")) tocar(i); };
+    lista.appendChild(li);
+  });
+
+  function marcar(){
+    [...lista.children].forEach((li, i) => {
+      li.classList.toggle("sonando", i === actual);
+      li.querySelector(".ico").textContent = i === actual ? "♪" : "";
+    });
+    $("repTitulo").textContent = C[actual].titulo;
+    $("repArtista").textContent = C[actual].artista;
+  }
+  function tocar(i){
+    actual = (i + C.length) % C.length; marcar();
+    if (listo) yt.loadVideoById(C[actual].id);
+  }
+  function siguienteDisponible(paso){
+    for (let k = 1; k <= C.length; k++) {
+      const i = (actual + paso * k + C.length) % C.length;
+      if (!lista.children[i].classList.contains("no-disp")) return tocar(i);
+    }
+  }
+  $("repAnt").onclick = () => siguienteDisponible(-1);
+  $("repSig").onclick = () => siguienteDisponible(1);
+  btnPlay.onclick = () => {
+    if (!listo) return;
+    yt.getPlayerState() === YT.PlayerState.PLAYING ? yt.pauseVideo() : yt.playVideo();
+  };
+  barra.oninput = () => { arrastrando = true; };
+  barra.onchange = () => { if (listo) yt.seekTo(yt.getDuration() * barra.value / 100, true); arrastrando = false; };
+  marcar();
+
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player("ytReproductor", {
+      videoId: C[0].id,
+      playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
+      events: {
+        onReady: () => { listo = true; },
+        onStateChange: e => {
+          btnPlay.textContent = e.data === YT.PlayerState.PLAYING ? "❚❚" : "▶";
+          btnPlay.setAttribute("aria-label", e.data === YT.PlayerState.PLAYING ? "Pausar" : "Reproducir");
+          if (e.data === YT.PlayerState.ENDED) siguienteDisponible(1);
+        },
+        onError: () => { lista.children[actual].classList.add("no-disp"); siguienteDisponible(1); }
+      }
+    });
+  };
+  setInterval(() => {
+    if (!listo || arrastrando) return;
+    const d = yt.getDuration(), t = yt.getCurrentTime();
+    $("repActual").textContent = fmt(t); $("repTotal").textContent = fmt(d);
+    barra.value = d ? (t / d * 100) : 0;
+  }, 500);
+  const api = document.createElement("script");
+  api.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(api);
+} else {
+  document.getElementById("seccionPlaylist").remove();
 }
 
 // Música
