@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para Laura, con amor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1a1014; --bg2:#24161c; --rosa:#e8a0a8; --dorado:#d9b77e;
+    --texto:#f5ece8; --suave:#bfa9ad; --card:#2c1b22;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--texto);font-family:Inter,system-ui,sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+  h1,h2{font-family:"Cormorant Garamond",serif;font-weight:400}
+  .script{font-family:"Great Vibes",cursive;color:var(--rosa)}
+  section{padding:90px 20px;max-width:1100px;margin:auto}
+
+  /* Portada */
+  .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;max-width:none;
+    background:radial-gradient(ellipse at center,#3a1f2a 0%,var(--bg) 70%)}
+  .hero .script{font-size:clamp(2.2rem,7vw,4rem)}
+  .hero h1{font-size:clamp(3rem,12vw,7rem);line-height:1;margin:10px 0;letter-spacing:2px}
+  .hero h1 span{color:var(--dorado);font-style:italic}
+  .hero p{color:var(--suave);letter-spacing:4px;text-transform:uppercase;font-size:.8rem}
+  .flecha{position:absolute;bottom:30px;color:var(--suave);text-decoration:none;font-size:1.6rem;animation:baja 2s infinite}
+  @keyframes baja{50%{transform:translateY(8px)}}
+  .corazones{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .corazon{position:absolute;bottom:-30px;color:var(--rosa);opacity:.25;animation:sube linear forwards}
+  @keyframes sube{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  main{position:relative;z-index:1}
+
+  /* Contador */
+  .contador{text-align:center}
+  .contador h2{font-size:2.2rem;margin-bottom:30px}
+  .contador h2 + .numeros{margin-bottom:64px}
+  .contador .numeros:last-child{margin-bottom:0}
+  .desde{color:var(--suave);font-size:.85rem;letter-spacing:1px;margin:-18px 0 26px}
+  .numeros{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
+  .num{background:var(--card);border:1px solid #3d2630;border-radius:14px;padding:20px 10px;min-width:110px}
+  .num b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.6rem;color:var(--dorado);font-weight:600;line-height:1.1}
+  .num small{color:var(--suave);text-transform:uppercase;letter-spacing:2px;font-size:.7rem}
+
+  /* Historia */
+  .linea{max-width:640px;margin:auto;border-left:2px solid #4a2c38;padding-left:30px}
+  .hito{position:relative;margin-bottom:44px}
+  .hito::before{content:"♥";position:absolute;left:-42px;top:0;color:var(--rosa);background:var(--bg);padding:2px 4px}
+  .hito .fecha{color:var(--dorado);text-transform:uppercase;letter-spacing:2px;font-size:.75rem}
+  .hito h3{font-family:"Cormorant Garamond",serif;font-size:1.8rem;font-weight:400;margin:2px 0 4px}
+  .hito p{color:var(--suave)}
+
+  .hito-foto{display:block;width:100%;max-width:420px;height:260px;object-fit:cover;border-radius:12px;margin-top:12px;
+    border:1px solid #3d2630;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:zoom-in}
+
+  /* Carta */
+  .carta{max-width:720px;text-align:center}
+  .carta .script{font-size:2.8rem;margin-bottom:20px}
+  .carta p{font-family:"Cormorant Garamond",serif;font-size:1.35rem;margin-bottom:18px}
+  .firma{font-family:"Great Vibes",cursive;font-size:2rem;color:var(--dorado)}
+
+  /* Galería */
+  .titulo{text-align:center;margin-bottom:40px}
+  .titulo h2{font-size:2.4rem}
+  .titulo p{color:var(--suave)}
+  /* Carrusel sin marco: cada foto "impresa" sobre el fondo de la página */
+  #carrusel{max-width:1000px;margin:auto;background:transparent;border:0;overflow:visible}
+  #carrusel .carousel-item{height:min(80vh,660px);padding-bottom:46px}
+  #carrusel .carousel-item.active,#carrusel .carousel-item-next,#carrusel .carousel-item-prev{
+    display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #carrusel .carousel-item img{width:auto;height:auto;max-width:100%;max-height:calc(100% - 44px);
+    border-radius:14px;cursor:zoom-in;
+    box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+  #carrusel .carousel-caption{position:static;padding:14px 10px 0;background:none}
+  #carrusel .carousel-caption p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.4rem;margin:0;color:var(--texto)}
+  #carrusel .carousel-indicators{margin-bottom:0}
+  #carrusel .carousel-indicators [data-bs-target]{width:9px;height:9px;border-radius:50%;background-color:var(--rosa);border:0;margin:0 4px}
+  #carrusel .carousel-control-prev,#carrusel .carousel-control-next{width:10%;padding-bottom:46px}
+  #carrusel .carousel-control-prev-icon,#carrusel .carousel-control-next-icon{filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}
+  @media (max-width:600px){ /* en celular: 31 puntitos no caben, se desliza con el dedo */
+    #carrusel .carousel-indicators{display:none}
+    #carrusel .carousel-item{height:70vh;padding-bottom:10px}
+    #carrusel .carousel-control-prev,#carrusel .carousel-control-next{padding-bottom:10px}}
+
+  /* Video */
+  .marco-video{border-radius:16px;overflow:hidden;border:1px solid #3d2630;aspect-ratio:9/16;background:#000;
+    width:100%;max-width:380px;max-height:85vh;margin:auto;box-shadow:0 10px 40px rgba(232,160,168,.15)}
+  .marco-video video{object-fit:contain}
+  .marco-video video,.marco-video iframe{width:100%;height:100%;border:0;display:block}
+
+  /* Final */
+  .final{text-align:center;padding-bottom:120px}
+  .final .script{font-size:clamp(2.5rem,8vw,4.5rem)}
+  .final p{color:var(--suave)}
+
+  /* Visor de fotos */
+  .visor{position:fixed;inset:0;background:rgba(10,5,8,.95);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
+  .visor.abierto{display:flex}
+  .visor img{max-width:100%;max-height:85vh;border-radius:8px}
+  .visor button{position:absolute;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;padding:10px}
+  .cerrar{top:10px;right:16px}.ant{left:6px}.sig{right:6px}
+
+  /* Música */
+  .musica{position:fixed;bottom:18px;right:18px;z-index:5;background:var(--rosa);color:var(--bg);border:0;border-radius:50%;width:50px;height:50px;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+
+  .aparece{opacity:0;transform:translateY(30px);transition:all 1s ease}
+  .aparece.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="corazones" id="corazones"></div>
+
+<main>
+  <header class="hero">
+    <div class="script">Feliz 7.º aniversario</div>
+    <h1>Carlos <span>&amp;</span> Laura</h1>
+    <p id="fechaTexto"></p>
+    <a class="flecha" href="#contador">↓</a>
+  </header>
+
+  <section class="contador aparece" id="contador">
+    <h2>Llevamos conociéndonos…</h2>
+    <p class="desde">Desde el 16 de diciembre de 2016, 9:00 p.&nbsp;m.</p>
+    <div class="numeros" data-desde="conocimos">
+      <div class="num"><b data-u="anios">0</b><small>Años</small></div>
+      <div class="num"><b data-u="dias">0</b><small>Días</small></div>
+      <div class="num"><b data-u="horas">0</b><small>Horas</small></div>
+      <div class="num"><b data-u="minutos">0</b><small>Minutos</small></div>
+    </div>
+
+    <h2>Llevamos casados…</h2>
+    <p class="desde">Desde el 30 de noviembre de 2019, 4:00 p.&nbsp;m., cuando nos dijimos que sí</p>
+    <div class="numeros" data-desde="boda">
+      <div class="num"><b data-u="anios">0</b><small>Años</small></div>
+      <div class="num"><b data-u="dias">0</b><small>Días</small></div>
+      <div class="num"><b data-u="horas">0</b><small>Horas</small></div>
+      <div class="num"><b data-u="minutos">0</b><small>Minutos</small></div>
+    </div>
+  </section>
+
+  <section class="historia">
+    <div class="titulo aparece"><h2>Nuestra historia</h2></div>
+    <div class="linea">
+      <div class="hito aparece" data-foto="conocimos">
+        <span class="fecha">16 de diciembre de 2016 · 9:00 p.&nbsp;m.</span>
+        <h3>Nos conocimos</h3>
+        <p>El día en que todo empezó, sin saber que serías la mujer de mi vida.</p>
+      </div>
+      <div class="hito aparece" data-foto="boda">
+        <span class="fecha">30 de noviembre de 2019 · 4:00 p.&nbsp;m.</span>
+        <h3>Nos casamos</h3>
+        <p>Te dije que sí para siempre, y lo volvería a decir cada día.</p>
+      </div>
+      <div class="hito aparece" data-foto="siete">
+        <span class="fecha">30 de noviembre de 2026</span>
+        <h3>Siete años de matrimonio</h3>
+        <p>Siete años construyendo juntos, y lo mejor todavía está por venir.</p>
+      </div>
+      <div class="hito aparece" data-foto="diez">
+        <span class="fecha">16 de diciembre de 2026</span>
+        <h3>Diez años desde que nos conocimos</h3>
+        <p>Una década desde aquel primer día, y cada año contigo es mejor que el anterior. <span id="faltanDiez" style="color:var(--rosa)"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="carta aparece">
+    <div class="script">Mi amor,</div>
+    <!-- ✏️ ESCRIBE AQUÍ TU CARTA (puedes agregar o quitar párrafos) -->
+    <p>Gracias por cada día a mi lado, por tu paciencia, tu risa y por hacer de lo cotidiano algo especial.</p>
+    <p>Contigo aprendí que el amor se construye en los detalles: en un café juntos, en una conversación hasta tarde, en saber que siempre estás.</p>
+    <p>Hoy celebro todo lo que hemos vivido y todo lo que nos falta por vivir. Te elegiría una y mil veces más.</p>
+    <div class="firma">Tu esposo, Carlos</div>
+  </section>
+
+  <section>
+    <div class="titulo aparece">
+      <h2>Nuestros momentos</h2>
+      <p>Cada foto, un pedacito de nuestra historia</p>
+    </div>
+    <div id="carrusel" class="carousel slide carousel-fade aparece">
+      <div class="carousel-indicators" id="indicadores"></div>
+      <div class="carousel-inner" id="galeria"></div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carrusel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carrusel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+    </div>
+  </section>
+
+  <section>
+    <div class="titulo aparece">
+      <h2>Un recuerdo en movimiento</h2>
+    </div>
+    <div class="marco-video aparece" id="video"></div>
+  </section>
+
+  <section class="final aparece">
+    <div class="script">Te amo, Laura</div>
+    <p>Hoy, mañana y siempre.</p>
+  </section>
+</main>
+
+<div class="visor" id="visor">
+  <button class="cerrar" aria-label="Cerrar">×</button>
+  <button class="ant" aria-label="Anterior">‹</button>
+  <img id="visorImg" alt="">
+  <button class="sig" aria-label="Siguiente">›</button>
+</div>
+
+<audio id="audio" loop></audio>
+<button class="musica" id="btnMusica" title="Música" hidden>♪</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =========================================================
+   ✏️ CONFIGURACIÓN — solo cambia lo que está aquí abajo
+   ========================================================= */
+const CONFIG = {
+  // Fechas y horas de los contadores (hora de Colombia, -05:00)
+  fechaConocimos: "2016-12-16T21:00:00-05:00",   // 16 dic 2016, 9:00 p. m.
+  fechaBoda:      "2019-11-30T16:00:00-05:00",   // 30 nov 2019, 4:00 p. m.
+
+  // Fotos optimizadas en la carpeta "img" (ordenadas por fecha). El texto es opcional.
+  fotos: [
+    { src: "img/foto01.jpg", texto: "Nuestros primeros recuerdos" },
+    { src: "img/foto02.jpg", texto: "" },
+    { src: "img/foto03.jpg", texto: "" },
+    { src: "img/foto04.jpg", texto: "" },
+    { src: "img/foto05.jpg", texto: "" },
+    { src: "img/foto06.jpg", texto: "" },
+    { src: "img/foto07.jpg", texto: "" },
+    { src: "img/foto08.jpg", texto: "" },
+    { src: "img/foto09.jpg", texto: "" },
+    { src: "img/foto10.jpg", texto: "" },
+    { src: "img/foto11.jpg", texto: "Nuestro día" },
+    { src: "img/foto12.jpg", texto: "" },
+    { src: "img/foto13.jpg", texto: "" },
+    { src: "img/foto14.jpg", texto: "" },
+    { src: "img/foto15.jpg", texto: "" },
+    { src: "img/foto16.jpg", texto: "" },
+    { src: "img/foto17.jpg", texto: "" },
+    { src: "img/foto18.jpg", texto: "" },
+    { src: "img/foto19.jpg", texto: "" },
+    { src: "img/foto20.jpg", texto: "" },
+    { src: "img/foto21.jpg", texto: "" },
+    { src: "img/foto22.jpg", texto: "" },
+    { src: "img/foto23.jpg", texto: "" },
+    { src: "img/foto24.jpg", texto: "" },
+    { src: "img/foto25.jpg", texto: "" },
+    { src: "img/foto26.jpg", texto: "" },
+    { src: "img/foto27.jpg", texto: "" },
+    { src: "img/foto28.jpg", texto: "" },
+    { src: "img/foto29.jpg", texto: "" },
+    { src: "img/foto30.jpg", texto: "" },
+    { src: "img/foto31.jpg", texto: "Siempre juntos" },
+  ],
+
+  // Video: usa UNA de las dos opciones y deja la otra vacía ("")
+  videoArchivo: "",                              // archivo propio (máx. ~90 MB)
+  videoYouTube: "pMq2M0TyY5g",                   // ID de YouTube
+
+  // Música de fondo opcional (deja "" si no quieres)
+  musica: "",                                     // ej: "musica/cancion.mp3"
+
+  // Foto de cada momento en "Nuestra historia" (deja "" para no mostrar foto)
+  fotosHistoria: {
+    conocimos: "img/foto02.jpg",   // 16 dic 2016
+    boda:      "img/foto11.jpg",   // 30 nov 2019
+    siete:     "img/foto29.jpg",   // 7 años
+    diez:      "img/foto28.jpg"    // 10 años de conocernos
+  }
+};
+/* ========================================================= */
+
+const FECHAS = { conocimos: new Date(CONFIG.fechaConocimos), boda: new Date(CONFIG.fechaBoda) };
+document.getElementById("fechaTexto").textContent =
+  "Casados desde el " + FECHAS.boda.toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric",timeZone:"America/Bogota"});
+
+function tiempoDesde(inicio, ahora){
+  let anios = ahora.getFullYear() - inicio.getFullYear();
+  const aniv = new Date(inicio); aniv.setFullYear(inicio.getFullYear() + anios);
+  if (aniv > ahora) { anios--; aniv.setFullYear(aniv.getFullYear() - 1); }
+  const resto = ahora - aniv;
+  return { anios, dias: Math.floor(resto / 864e5), horas: Math.floor(resto / 36e5) % 24, minutos: Math.floor(resto / 6e4) % 60 };
+}
+function actualizar(){
+  const ahora = new Date();
+  document.querySelectorAll(".numeros[data-desde]").forEach(caja => {
+    const t = tiempoDesde(FECHAS[caja.dataset.desde], ahora);
+    caja.querySelectorAll("[data-u]").forEach(b => b.textContent = t[b.dataset.u]);
+  });
+}
+actualizar(); setInterval(actualizar, 15000);
+
+// Cuenta regresiva a los 10 años de conocerse
+const diezAnios = new Date("2026-12-16T00:00:00");
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const faltan = Math.round((diezAnios - hoy) / 864e5);
+document.getElementById("faltanDiez").textContent =
+  faltan > 1 ? `¡Faltan ${faltan} días!` : faltan === 1 ? "¡Es mañana!" : faltan === 0 ? "¡Es hoy!" : "";
+
+// Fotos de "Nuestra historia"
+document.querySelectorAll(".hito[data-foto]").forEach(h => {
+  const src = (CONFIG.fotosHistoria || {})[h.dataset.foto];
+  if (!src) return;
+  const img = document.createElement("img");
+  img.className = "hito-foto"; img.src = src; img.loading = "lazy";
+  img.alt = h.querySelector("h3").textContent;
+  img.onclick = () => { visorImg.src = src; visor.classList.add("abierto"); };
+  h.appendChild(img);
+});
+
+// Carrusel de fotos (Bootstrap)
+const galeria = document.getElementById("galeria");
+const indicadores = document.getElementById("indicadores");
+CONFIG.fotos.forEach((f, i) => {
+  const item = document.createElement("div");
+  item.className = "carousel-item" + (i === 0 ? " active" : "");
+  item.innerHTML = `<img src="${f.src}" class="d-block" alt="${f.texto || 'Foto ' + (i+1)}">` +
+                   (f.texto ? `<div class="carousel-caption"><p>${f.texto}</p></div>` : "");
+  item.querySelector("img").onclick = () => abrir(i);
+  galeria.appendChild(item);
+
+  const punto = document.createElement("button");
+  punto.type = "button";
+  punto.setAttribute("data-bs-target", "#carrusel");
+  punto.setAttribute("data-bs-slide-to", i);
+  punto.setAttribute("aria-label", "Foto " + (i + 1));
+  if (i === 0) { punto.className = "active"; punto.setAttribute("aria-current", "true"); }
+  indicadores.appendChild(punto);
+});
+new bootstrap.Carousel(document.getElementById("carrusel"), { interval: 4000, ride: "carousel", pause: "hover" });
+
+// Visor
+const visor = document.getElementById("visor"), visorImg = document.getElementById("visorImg");
+let actual = 0;
+function abrir(i){ actual = i; visorImg.src = CONFIG.fotos[i].src; visor.classList.add("abierto"); }
+function mover(d){ abrir((actual + d + CONFIG.fotos.length) % CONFIG.fotos.length); }
+visor.querySelector(".cerrar").onclick = () => visor.classList.remove("abierto");
+visor.querySelector(".ant").onclick = e => { e.stopPropagation(); mover(-1); };
+visor.querySelector(".sig").onclick = e => { e.stopPropagation(); mover(1); };
+visor.onclick = e => { if (e.target === visor) visor.classList.remove("abierto"); };
+document.addEventListener("keydown", e => {
+  if (!visor.classList.contains("abierto")) return;
+  if (e.key === "Escape") visor.classList.remove("abierto");
+  if (e.key === "ArrowLeft") mover(-1);
+  if (e.key === "ArrowRight") mover(1);
+});
+
+// Video
+const v = document.getElementById("video");
+if (CONFIG.videoYouTube) {
+  v.innerHTML = `<iframe src="https://www.youtube.com/embed/${CONFIG.videoYouTube}?rel=0&playsinline=1" title="Nuestro video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+} else if (CONFIG.videoArchivo) {
+  v.innerHTML = `<video src="${CONFIG.videoArchivo}" controls playsinline preload="metadata"></video>`;
+} else {
+  v.closest("section").remove();
+}
+
+// Música
+if (CONFIG.musica) {
+  const audio = document.getElementById("audio"), btn = document.getElementById("btnMusica");
+  audio.src = CONFIG.musica; btn.hidden = false;
+  btn.onclick = () => { audio.paused ? (audio.play(), btn.textContent = "❚❚") : (audio.pause(), btn.textContent = "♪"); };
+}
+
+// Animación al hacer scroll
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll(".aparece").forEach(el => obs.observe(el));
+
+// Corazones flotando
+const cont = document.getElementById("corazones");
+setInterval(() => {
+  const c = document.createElement("span");
+  c.className = "corazon"; c.textContent = "♥";
+  c.style.left = Math.random() * 100 + "vw";
+  c.style.fontSize = (12 + Math.random() * 18) + "px";
+  c.style.animationDuration = (8 + Math.random() * 6) + "s";
+  cont.appendChild(c);
+  setTimeout(() => c.remove(), 15000);
+}, 900);
+</script>
+</body>
+</html>
