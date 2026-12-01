@@ -88,6 +88,12 @@
   .marco-video{border-radius:16px;overflow:hidden;border:1px solid #3d2630;aspect-ratio:9/16;background:#000;
     width:100%;max-width:380px;max-height:85vh;margin:auto;box-shadow:0 10px 40px rgba(232,160,168,.15)}
   .marco-video video{object-fit:contain}
+  .marco-video{position:relative}
+  .marco-video>div{width:100%;height:100%}
+  .btn-sonido{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:2;background:var(--rosa);color:var(--bg);
+    border:0;border-radius:30px;padding:10px 18px;font-weight:500;font-size:.9rem;white-space:nowrap;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5);
+    animation:latido 1.6s infinite}
+  @keyframes latido{50%{transform:translateX(-50%) scale(1.06)}}
   .marco-video video,.marco-video iframe{width:100%;height:100%;border:0;display:block}
 
   /* Playlist */
@@ -308,7 +314,7 @@ const CONFIG = {
 
   // Video: usa UNA de las dos opciones y deja la otra vacía ("")
   videoArchivo: "",                              // archivo propio (máx. ~90 MB)
-  videoYouTube: "pMq2M0TyY5g",                   // ID de YouTube
+  videoYouTube: "rOB1E-NMfYs",                   // ID de YouTube (Short)
 
   // Música de fondo opcional (deja "" si no quieres)
   musica: "",                                     // ej: "musica/cancion.mp3"
@@ -409,10 +415,50 @@ document.addEventListener("keydown", e => {
   if (e.key === "ArrowRight") mover(1);
 });
 
-// Video
+// API de YouTube (compartida por el video y el reproductor de canciones)
+const alListoYT = [];
+window.onYouTubeIframeAPIReady = () => alListoYT.forEach(f => f());
+function cargarApiYT(){
+  if (document.getElementById("apiYT")) return;
+  const api = document.createElement("script");
+  api.id = "apiYT"; api.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(api);
+}
+let pausarCanciones = () => {}, pausarVideo = () => {};
+
+// Video: se reproduce solo al llegar a la sección y se pausa al salir
 const v = document.getElementById("video");
 if (CONFIG.videoYouTube) {
-  v.innerHTML = `<iframe src="https://www.youtube.com/embed/${CONFIG.videoYouTube}?rel=0&playsinline=1" title="Nuestro video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  v.innerHTML = `<div id="ytVideo"></div><button class="btn-sonido" id="btnSonido" hidden>🔊 Toca para escuchar</button>`;
+  const btnSonido = document.getElementById("btnSonido");
+  let vid = null, vidListo = false, visible = false;
+  const reproducir = () => {
+    if (!vidListo || !visible) return;
+    // Con sonido si ella ya tocó la página; si no, el navegador solo permite arrancar en silencio
+    const puedeSonar = navigator.userActivation ? navigator.userActivation.hasBeenActive : false;
+    if (puedeSonar) { vid.unMute(); vid.setVolume(100); btnSonido.hidden = true; }
+    else { vid.mute(); btnSonido.hidden = false; }
+    vid.playVideo();
+  };
+  btnSonido.onclick = () => { vid.unMute(); vid.setVolume(100); vid.playVideo(); btnSonido.hidden = true; };
+  pausarVideo = () => { if (vidListo) vid.pauseVideo(); };
+  alListoYT.push(() => {
+    vid = new YT.Player("ytVideo", {
+      videoId: CONFIG.videoYouTube,
+      playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
+      events: {
+        onReady: () => { vidListo = true; reproducir(); },
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) { pausarCanciones(); if (!vid.isMuted()) btnSonido.hidden = true; }
+        }
+      }
+    });
+  });
+  new IntersectionObserver(([e]) => {
+    visible = e.intersectionRatio >= 0.6;
+    if (visible) reproducir(); else pausarVideo();
+  }, { threshold: [0, 0.6] }).observe(v);
+  cargarApiYT();
 } else if (CONFIG.videoArchivo) {
   v.innerHTML = `<video src="${CONFIG.videoArchivo}" controls playsinline preload="metadata"></video>`;
 } else {
@@ -462,7 +508,8 @@ if (CONFIG.canciones && CONFIG.canciones.length) {
   barra.onchange = () => { if (listo) yt.seekTo(yt.getDuration() * barra.value / 100, true); arrastrando = false; };
   marcar();
 
-  window.onYouTubeIframeAPIReady = () => {
+  pausarCanciones = () => { if (listo) yt.pauseVideo(); };
+  alListoYT.push(() => {
     yt = new YT.Player("ytReproductor", {
       videoId: C[0].id,
       playerVars: { rel: 0, playsinline: 1, modestbranding: 1 },
@@ -471,21 +518,20 @@ if (CONFIG.canciones && CONFIG.canciones.length) {
         onStateChange: e => {
           btnPlay.textContent = e.data === YT.PlayerState.PLAYING ? "❚❚" : "▶";
           btnPlay.setAttribute("aria-label", e.data === YT.PlayerState.PLAYING ? "Pausar" : "Reproducir");
+          if (e.data === YT.PlayerState.PLAYING) pausarVideo();
           if (e.data === YT.PlayerState.ENDED) siguienteDisponible(1);
         },
         onError: () => { lista.children[actual].classList.add("no-disp"); siguienteDisponible(1); }
       }
     });
-  };
+  });
   setInterval(() => {
     if (!listo || arrastrando) return;
     const d = yt.getDuration(), t = yt.getCurrentTime();
     $("repActual").textContent = fmt(t); $("repTotal").textContent = fmt(d);
     barra.value = d ? (t / d * 100) : 0;
   }, 500);
-  const api = document.createElement("script");
-  api.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(api);
+  cargarApiYT();
 } else {
   document.getElementById("seccionPlaylist").remove();
 }
