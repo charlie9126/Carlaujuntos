@@ -126,6 +126,12 @@
   .final .script{font-size:clamp(2.5rem,8vw,4.5rem)}
   .final p{color:var(--suave)}
 
+  /* Footer */
+  .pie{position:relative;z-index:1;max-width:1100px;margin:auto;padding:22px 20px 28px;border-top:1px solid #2e1c24;
+    display:flex;align-items:center;gap:8px;color:var(--suave);font-size:.8rem;letter-spacing:.5px}
+  .pie .ojo{color:var(--rosa)}
+  .pie b{color:var(--texto);font-weight:500}
+
   /* Visor de fotos */
   .visor{position:fixed;inset:0;background:rgba(10,5,8,.95);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
   .visor.abierto{display:flex}
@@ -256,6 +262,11 @@
     <p>Hoy, mañana y siempre.</p>
   </section>
 </main>
+
+<footer class="pie">
+  <span class="ojo">👁</span>
+  <span id="visitas" title="Veces que se ha abierto esta página">— visitas</span>
+</footer>
 
 <div class="visor" id="visor">
   <button class="cerrar" aria-label="Cerrar">×</button>
@@ -542,6 +553,26 @@ if (CONFIG.musica) {
   audio.src = CONFIG.musica; btn.hidden = false;
   btn.onclick = () => { audio.paused ? (audio.play(), btn.textContent = "❚❚") : (audio.pause(), btn.textContent = "♪"); };
 }
+
+// Contador de visitas (servicio gratuito Abacus). Cuenta una vez por sesión del navegador;
+// en Live Server (127.0.0.1) solo muestra el número, sin sumar, para que tus pruebas no cuenten.
+(async () => {
+  const URL_BASE = "https://abacus.jasoncameron.dev", CLAVE = "charlie9126-carlaujuntos/visitas";
+  const el = document.getElementById("visitas");
+  const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  let yaContada = false;
+  try { yaContada = sessionStorage.getItem("visitaContada") === "1"; } catch (e) {}
+  const sumar = !local && !yaContada;
+  try {
+    const r = await fetch(`${URL_BASE}/${sumar ? "hit" : "get"}/${CLAVE}`);
+    if (!r.ok) throw new Error(r.status);
+    const { value } = await r.json();
+    if (sumar) { try { sessionStorage.setItem("visitaContada", "1"); } catch (e) {} }
+    el.innerHTML = `<b>${Number(value).toLocaleString("es-CO")}</b> ${value === 1 ? "visita" : "visitas"}`;
+  } catch (e) {
+    el.innerHTML = "<b>0</b> visitas";
+  }
+})();
 
 // Animación al hacer scroll
 const obs = new IntersectionObserver(es => es.forEach(e => {
