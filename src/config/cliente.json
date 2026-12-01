@@ -1,0 +1,318 @@
+{
+  "tituloPestana": "Para Laura, con amor",
+  "tema": "romantico",
+  "simboloFlotante": "♥",
+  "nombre1": "Carlos",
+  "nombre2": "Laura",
+  "secciones": [
+    "entrada",
+    "temaMusical",
+    "corazones",
+    "contadores",
+    "historia",
+    "carta",
+    "carrusel",
+    "galeria",
+    "video",
+    "musica",
+    "visitas"
+  ],
+  "entrada": {
+    "saludo": "Feliz 7.º aniversario",
+    "boton": "Toca para abrir"
+  },
+  "temaMusical": {
+    "youtubeId": "QOUUIzQXadE",
+    "titulo": "Hasta Viejitos",
+    "artista": "Alejandro González",
+    "volumen": 60
+  },
+  "portada": {
+    "saludo": "Feliz 7.º aniversario",
+    "subtitulo": "Casados desde el 30 de noviembre de 2019"
+  },
+  "contadores": [
+    {
+      "titulo": "Llevamos conociéndonos…",
+      "texto": "Desde el 16 de diciembre de 2016, 9:00 p. m.",
+      "desde": "2016-12-16T21:00:00-05:00"
+    },
+    {
+      "titulo": "Llevamos casados…",
+      "texto": "Desde el 30 de noviembre de 2019, 4:00 p. m., cuando nos dijimos que sí",
+      "desde": "2019-11-30T16:00:00-05:00"
+    }
+  ],
+  "historia": {
+    "titulo": "Nuestra historia",
+    "momentos": [
+      {
+        "fecha": "16 de diciembre de 2016 · 9:00 p. m.",
+        "titulo": "Nos conocimos",
+        "texto": "El día en que todo empezó, sin saber que serías la mujer de mi vida.",
+        "foto": "img/foto02.jpg"
+      },
+      {
+        "fecha": "30 de noviembre de 2019 · 4:00 p. m.",
+        "titulo": "Nos casamos",
+        "texto": "Te dije que sí para siempre, y lo volvería a decir cada día.",
+        "foto": "img/foto11.jpg"
+      },
+      {
+        "fecha": "30 de noviembre de 2026",
+        "titulo": "Siete años de matrimonio",
+        "texto": "Siete años construyendo juntos, y lo mejor todavía está por venir.",
+        "foto": "img/foto22.jpg"
+      },
+      {
+        "fecha": "16 de diciembre de 2026",
+        "titulo": "Diez años desde que nos conocimos",
+        "texto": "Una década desde aquel primer día, y cada año contigo es mejor que el anterior.",
+        "cuentaRegresiva": "2026-12-16",
+        "foto": "img/foto28.jpg"
+      }
+    ]
+  },
+  "carta": {
+    "saludo": "Mi amor,",
+    "parrafos": [
+      "Siempre has sido un apoyo desde el día número uno en el que te conocí. Aun cuando ni siquiera éramos pareja, siempre me recomendaste las mejores cosas.",
+      "Y hoy en día, por ti, soy alguien totalmente diferente, que ha crecido a tu lado y que hoy es un mejor hombre gracias a ti.",
+      "Te amo. Gracias por estos siete años."
+    ],
+    "firma": "Tu esposo, Carlos"
+  },
+  "carrusel": {
+    "titulo": "Nuestros momentos",
+    "subtitulo": "Cada foto, un pedacito de nuestra historia",
+    "estilo": "difuminado",
+    "intervalo": 4500,
+    "fotos": [
+      {
+        "src": "img/foto01.jpg",
+        "texto": "Nuestros primeros recuerdos"
+      },
+      {
+        "src": "img/foto02.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto03.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto04.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto05.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto06.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto07.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto08.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto09.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto10.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto11.jpg",
+        "texto": "Nuestro día"
+      },
+      {
+        "src": "img/foto12.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto13.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto14.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto15.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto16.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto17.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto18.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto19.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto20.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto21.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto22.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto23.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto24.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto25.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto26.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto27.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto28.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto29.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto30.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto31.jpg",
+        "texto": "Siempre juntos"
+      }
+    ]
+  },
+  "galeria": {
+    "titulo": "Más recuerdos",
+    "subtitulo": "Toca cualquier foto para verla en grande",
+    "estilo": "mosaico",
+    "fotos": [
+      {
+        "src": "img/foto03.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto05.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto07.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto09.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto12.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto13.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto15.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto17.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto19.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto21.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto24.jpg",
+        "texto": ""
+      },
+      {
+        "src": "img/foto26.jpg",
+        "texto": ""
+      }
+    ]
+  },
+  "video": {
+    "titulo": "Un recuerdo en movimiento",
+    "youtubeId": "rOB1E-NMfYs",
+    "formato": "vertical"
+  },
+  "musica": {
+    "titulo": "Nuestras canciones",
+    "subtitulo": "La banda sonora de Carlos & Laura",
+    "canciones": [
+      {
+        "id": "j9B-WjuoPJ0",
+        "titulo": "Andas En Mi Cabeza",
+        "artista": "Chino & Nacho"
+      },
+      {
+        "id": "QOUUIzQXadE",
+        "titulo": "Hasta Viejitos",
+        "artista": "Alejandro González"
+      },
+      {
+        "id": "sCdcCkyyCV0",
+        "titulo": "Que Suerte Tenerte",
+        "artista": "Fonseca"
+      },
+      {
+        "id": "63YJMjsi_Kc",
+        "titulo": "Antes que el tiempo se vaya",
+        "artista": "Fonseca"
+      },
+      {
+        "id": "qpLsePcM31I",
+        "titulo": "Llegaste Tú",
+        "artista": "Luis Fonsi"
+      },
+      {
+        "id": "vN6oReb9Avg",
+        "titulo": "Todo Cambió",
+        "artista": "Camila"
+      }
+    ]
+  },
+  "final": {
+    "frase": "Te amo, Laura",
+    "subfrase": "Hoy, mañana y siempre."
+  },
+  "contadorVisitas": "charlie9126-plantilla/carlos-laura"
+}

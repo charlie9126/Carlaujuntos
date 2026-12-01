@@ -1,0 +1,200 @@
+{
+  "tituloPestana": "Para Sofía, con amor",
+  "tema": "romantico",
+  "simboloFlotante": "♥",
+  "nombre1": "Andrés",
+  "nombre2": "Sofía",
+  "secciones": [
+    "entrada",
+    "temaMusical",
+    "corazones",
+    "contadores",
+    "historia",
+    "carta",
+    "carrusel",
+    "galeria",
+    "video",
+    "musica",
+    "visitas"
+  ],
+  "portada": {
+    "saludo": "Feliz 5.º aniversario",
+    "subtitulo": "Casados desde el 14 de febrero de 2021"
+  },
+  "contadores": [
+    {
+      "titulo": "Llevamos conociéndonos…",
+      "texto": "Desde el 20 de agosto de 2018, 7:30 p. m.",
+      "desde": "2018-08-20T19:30:00-05:00"
+    },
+    {
+      "titulo": "Llevamos casados…",
+      "texto": "Desde el 14 de febrero de 2021, 3:00 p. m., cuando nos dijimos que sí",
+      "desde": "2021-02-14T15:00:00-05:00"
+    }
+  ],
+  "historia": {
+    "titulo": "Nuestra historia",
+    "momentos": [
+      {
+        "fecha": "20 de agosto de 2018 · 7:30 p. m.",
+        "titulo": "Nos conocimos",
+        "texto": "El día en que todo empezó, sin saber que serías el amor de mi vida.",
+        "foto": "demo/foto1.jpg"
+      },
+      {
+        "fecha": "14 de febrero de 2021 · 3:00 p. m.",
+        "titulo": "Nos casamos",
+        "texto": "Te dije que sí para siempre, y lo volvería a decir cada día.",
+        "foto": "demo/foto2.jpg"
+      },
+      {
+        "fecha": "14 de febrero de 2026",
+        "titulo": "Cinco años de matrimonio",
+        "texto": "Cinco años construyendo juntos, y lo mejor todavía está por venir.",
+        "foto": "demo/foto3.jpg"
+      },
+      {
+        "fecha": "20 de agosto de 2028",
+        "titulo": "Diez años desde que nos conocimos",
+        "texto": "Una década desde aquel primer día.",
+        "cuentaRegresiva": "2028-08-20",
+        "foto": "demo/foto4.jpg"
+      }
+    ]
+  },
+  "carta": {
+    "saludo": "Mi amor,",
+    "parrafos": [
+      "Escribe aquí el primer párrafo de la carta.",
+      "Puedes agregar o quitar párrafos: cada texto entre comillas es uno.",
+      "Te amo. Gracias por estos años."
+    ],
+    "firma": "Tu esposo, Andrés"
+  },
+  "carrusel": {
+    "titulo": "Nuestros momentos",
+    "subtitulo": "Cada foto, un pedacito de nuestra historia",
+    "estilo": "coverflow",
+    "intervalo": 4500,
+    "fotos": [
+      {
+        "src": "demo/foto1.jpg",
+        "texto": "Nuestros primeros recuerdos"
+      },
+      {
+        "src": "demo/foto2.jpg",
+        "texto": "Nuestro día"
+      },
+      {
+        "src": "demo/foto3.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto4.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto5.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto6.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto7.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto8.jpg",
+        "texto": "Siempre juntos"
+      }
+    ]
+  },
+  "galeria": {
+    "titulo": "Más recuerdos",
+    "subtitulo": "Toca cualquier foto para verla en grande",
+    "estilo": "mosaico",
+    "fotos": [
+      {
+        "src": "demo/foto5.jpg",
+        "texto": "Viaje a la playa"
+      },
+      {
+        "src": "demo/foto6.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto7.jpg",
+        "texto": "Navidad juntos"
+      },
+      {
+        "src": "demo/foto8.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto1.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto2.jpg",
+        "texto": "Nuestro día"
+      },
+      {
+        "src": "demo/foto3.jpg",
+        "texto": ""
+      },
+      {
+        "src": "demo/foto4.jpg",
+        "texto": ""
+      }
+    ]
+  },
+  "video": {
+    "titulo": "Un recuerdo en movimiento",
+    "youtubeId": "",
+    "formato": "vertical"
+  },
+  "musica": {
+    "titulo": "Nuestras canciones",
+    "subtitulo": "La banda sonora de nuestra historia",
+    "canciones": [
+      {
+        "id": "j9B-WjuoPJ0",
+        "titulo": "Andas En Mi Cabeza",
+        "artista": "Chino & Nacho"
+      },
+      {
+        "id": "QOUUIzQXadE",
+        "titulo": "Hasta Viejitos",
+        "artista": "Alejandro González"
+      },
+      {
+        "id": "sCdcCkyyCV0",
+        "titulo": "Que Suerte Tenerte",
+        "artista": "Fonseca"
+      },
+      {
+        "id": "qpLsePcM31I",
+        "titulo": "Llegaste Tú",
+        "artista": "Luis Fonsi"
+      }
+    ]
+  },
+  "final": {
+    "frase": "Te amo, Sofía",
+    "subfrase": "Hoy, mañana y siempre."
+  },
+  "contadorVisitas": "tu-usuario-plantilla/demo-andres-sofia",
+  "entrada": {
+    "saludo": "Feliz 5.º aniversario",
+    "boton": "Toca para abrir"
+  },
+  "temaMusical": {
+    "youtubeId": "QOUUIzQXadE",
+    "titulo": "Hasta Viejitos",
+    "artista": "Alejandro González",
+    "volumen": 60
+  }
+}

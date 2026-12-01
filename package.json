@@ -1,0 +1,24 @@
+{
+  "name": "plantilla-paginas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Plantilla React para páginas de aniversario, bodas y fechas especiales",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && gh-pages -d dist"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "gh-pages": "^6.2.0",
+    "vite": "^5.4.11"
+  }
+}

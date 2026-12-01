@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* Colores del tema (src/temas.js) disponibles como clases de Tailwind:
+   bg-fondo, bg-tarjeta, border-borde, text-acento, text-dorado, text-texto, text-suave… */
+@theme inline {
+  --color-fondo: var(--bg);
+  --color-tarjeta: var(--card);
+  --color-borde: var(--borde);
+  --color-acento: var(--acento);
+  --color-dorado: var(--dorado);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --font-titulo: "Cormorant Garamond", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-cuerpo: Inter, system-ui, sans-serif;
+}
+
+/* Animaciones propias */
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+@keyframes avanza { from { width: 0%; } to { width: 100%; } }
+@keyframes ondas { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+@keyframes latido-sello { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.12); } }
+@utility animate-kenburns { animation: kenburns 7s ease-out forwards; }
+
+/* Estilos base de la plantilla (en una capa, para que las clases de Tailwind siempre ganen) */
+@layer components {
+/* Los colores vienen del tema elegido (src/temas.js) */
+  :root {
+  --bg: #1a1014; --card: #2c1b22; --borde: #3d2630;
+  --acento: #e8a0a8; --dorado: #d9b77e; --texto: #f5ece8; --suave: #bfa9ad;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--texto);
+  font-family: Inter, system-ui, sans-serif; font-weight: 300; line-height: 1.7;
+  overflow-x: hidden;
+}
+h1, h2, h3 { font-family: "Cormorant Garamond", serif; font-weight: 400; }
+button { font: inherit; }
+.script { font-family: "Great Vibes", cursive; color: var(--acento); }
+section { padding: 90px 20px; max-width: 1100px; margin: auto; }
+main { position: relative; z-index: 1; }
+
+/* Aparecer al hacer scroll */
+.aparece { opacity: 0; transform: translateY(30px); transition: opacity 1s ease, transform 1s ease; }
+.aparece.visible { opacity: 1; transform: none; }
+
+/* Títulos de sección */
+.titulo { text-align: center; margin-bottom: 40px; }
+.titulo h2 { font-size: 2.4rem; }
+.titulo p { color: var(--suave); }
+
+/* Corazones */
+.corazones { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.corazon { position: absolute; bottom: -30px; color: var(--acento); opacity: .25; animation: sube linear forwards; }
+@keyframes sube { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+
+/* Portada */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; position: relative; max-width: none;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--acento) 14%, var(--bg)) 0%, var(--bg) 70%);
+}
+.hero .script { font-size: clamp(2.2rem, 7vw, 4rem); }
+.hero h1 { font-size: clamp(3rem, 12vw, 7rem); line-height: 1; margin: 10px 0; letter-spacing: 2px; }
+.hero h1 span { color: var(--dorado); font-style: italic; }
+.hero p { color: var(--suave); letter-spacing: 4px; text-transform: uppercase; font-size: .8rem; }
+.flecha { position: absolute; bottom: 30px; color: var(--suave); text-decoration: none; font-size: 1.6rem; animation: baja 2s infinite; }
+@keyframes baja { 50% { transform: translateY(8px); } }
+
+/* Contadores */
+.contador { text-align: center; }
+.contador h2 { font-size: 2.2rem; }
+.desde { color: var(--suave); font-size: .85rem; letter-spacing: 1px; margin: 0 0 26px; }
+.bloque-contador + .bloque-contador { margin-top: 64px; }
+.numeros { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.num { background: var(--card); border: 1px solid var(--borde); border-radius: 14px; padding: 20px 10px; min-width: 110px; }
+.num b { display: block; font-family: "Cormorant Garamond", serif; font-size: 2.6rem; color: var(--dorado); font-weight: 600; line-height: 1.1; }
+.num small { color: var(--suave); text-transform: uppercase; letter-spacing: 2px; font-size: .7rem; }
+
+/* Carta */
+.carta { max-width: 720px; text-align: center; }
+.carta .script { font-size: 2.8rem; margin-bottom: 20px; }
+.carta p { font-family: "Cormorant Garamond", serif; font-size: 1.35rem; margin-bottom: 18px; }
+.firma { font-family: "Great Vibes", cursive; font-size: 2rem; color: var(--dorado); }
+
+/* Visor */
+.visor { position: fixed; inset: 0; background: rgba(10,5,8,.95); display: flex; align-items: center; justify-content: center; z-index: 10; padding: 16px; }
+.visor img { max-width: 100%; max-height: 85vh; border-radius: 8px; }
+.visor button { position: absolute; background: none; border: 0; color: #fff; font-size: 2.4rem; cursor: pointer; padding: 10px; }
+.visor .cerrar { top: 10px; right: 16px; } .visor .ant { left: 6px; } .visor .sig { right: 6px; }
+
+/* Video */
+.marco-video {
+  position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--borde); background: #000;
+  width: 100%; max-width: 380px; max-height: 85vh; margin: auto; box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+.marco-video.vertical { aspect-ratio: 9 / 16; }
+.marco-video.horizontal { aspect-ratio: 16 / 9; max-width: 800px; }
+.marco-video iframe, .marco-video > div { width: 100%; height: 100%; border: 0; display: block; }
+.btn-sonido {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 2; background: var(--acento); color: var(--bg);
+  border: 0; border-radius: 30px; padding: 10px 18px; font-weight: 500; font-size: .9rem; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0,0,0,.5); animation: latido 1.6s infinite;
+}
+@keyframes latido { 50% { transform: translateX(-50%) scale(1.06); } }
+
+/* Reproductor */
+.reproductor {
+  max-width: 560px; margin: auto; background: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--card) 70%, var(--bg)));
+  border: 1px solid var(--borde); border-radius: 20px; padding: 18px; box-shadow: 0 14px 44px rgba(0,0,0,.45);
+}
+.rep-pantalla { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
+.rep-pantalla iframe, .rep-pantalla > div { width: 100%; height: 100%; border: 0; display: block; }
+.rep-info { text-align: center; margin: 14px 0 6px; }
+.rep-info b { display: block; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; line-height: 1.2; }
+.rep-info span { color: var(--suave); font-size: .85rem; }
+.rep-barra { display: flex; align-items: center; gap: 10px; font-size: .75rem; color: var(--suave); margin: 8px 0; }
+.rep-barra input { flex: 1; accent-color: var(--acento); cursor: pointer; }
+.rep-controles { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 6px 0 14px; }
+.rep-controles button { background: none; border: 0; color: var(--texto); font-size: 1.4rem; cursor: pointer; line-height: 1; padding: 6px; }
+.rep-controles .play { width: 58px; height: 58px; border-radius: 50%; background: var(--acento); color: var(--bg); font-size: 1.5rem; }
+.rep-lista { list-style: none; border-top: 1px solid var(--borde); padding-top: 8px; }
+.rep-lista li { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 10px; cursor: pointer; transition: background .2s; }
+.rep-lista li:hover { background: rgba(255,255,255,.05); }
+.rep-lista li.sonando { background: color-mix(in srgb, var(--acento) 14%, transparent); }
+.rep-lista li.sonando .t { color: var(--acento); }
+.rep-lista li.no-disp { opacity: .4; cursor: not-allowed; }
+.rep-lista img { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.rep-lista .t { display: block; font-weight: 500; font-size: .95rem; line-height: 1.3; }
+.rep-lista .a { color: var(--suave); font-size: .8rem; }
+.rep-lista .ico { margin-left: auto; color: var(--acento); }
+
+/* Final y pie */
+.final { text-align: center; padding-bottom: 120px; }
+.final .script { font-size: clamp(2.5rem, 8vw, 4.5rem); }
+.final p { color: var(--suave); }
+.pie {
+  position: relative; z-index: 1; max-width: 1100px; margin: auto; padding: 22px 20px 28px; border-top: 1px solid var(--borde);
+  display: flex; align-items: center; gap: 8px; color: var(--suave); font-size: .8rem; letter-spacing: .5px;
+}
+.pie .ojo { color: var(--acento); }
+.pie b { color: var(--texto); font-weight: 500; }
+
+
+}
